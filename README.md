@@ -1,6 +1,6 @@
 # Ankieta badawcza — pilotaż
 
-Statyczna ankieta na GitHub Pages z zapisem w Google Forms. Po ocenie czterech próbek i opcjonalnym wypełnieniu metryczki uczestnik przechodzi do formularza z uzupełnionymi odpowiedziami. Zapis następuje po kliknięciu **Prześlij** w Google Forms.
+Statyczna ankieta na GitHub Pages z zapisem w Google Forms. Po wyrażeniu zgody uczestnik może uzupełnić metryczkę, a następnie ocenia cztery próbki. Zapis następuje po kliknięciu **Prześlij** w Google Forms.
 
 ## Podłączenie Google Forms
 
@@ -16,7 +16,7 @@ Wersja ze skalą pewności wymaga nowego formularza z czterema dodatkowymi polam
 
 Umieść zawartość katalogu `ankieta` w głównym katalogu swojego repozytorium. W GitHub wybierz **Settings → Pages → Deploy from a branch**, gałąź `main` i katalog `/ (root)`. Do działania strony wystarczą `index.html`, `style.css`, `survey.js` i `forms-config.js`. Plik `create-google-form.gs` służy wyłącznie do jednorazowego utworzenia formularza.
 
-Podgląd lokalny możesz uruchomić z katalogu `ankieta` poleceniem `py -m http.server 8000`, a następnie otworzyć http://localhost:8000. Bez skonfigurowanego linku można przejść ankietę do końca metryczki.
+Podgląd lokalny możesz uruchomić z katalogu `ankieta` poleceniem `py -m http.server 8000`, a następnie otworzyć http://localhost:8000. Bez skonfigurowanego linku można wypróbować ankietę do ostatniej próbki.
 
 ## Dane i materiały
 

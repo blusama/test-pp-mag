@@ -30,17 +30,20 @@ function show(id, step) {
     if (index + 1 === step) item.setAttribute("aria-current","step");
     else item.removeAttribute("aria-current");
   }
-  byId("bar").style.width = (step / 3 * 100) + "%";
   byId(id).querySelector("h1").setAttribute("tabindex","-1");
   byId(id).querySelector("h1").focus();
 }
 function question() {
   const material = materials[position];
-  byId("count").textContent = "PRÓBKA " + (position + 1) + " Z " + materials.length;
+  const isLast = position === materials.length - 1;
+  byId("count").textContent = "Próbka " + (position + 1) + " z " + materials.length;
   byId("sample").textContent = material.text;
+  byId("next").textContent = isLast ? "Przejdź do Google Forms" : "Dalej";
+  byId("handoff").hidden = !isLast;
+  byId("error").hidden = true;
   const answer = answers.get(material.id);
   for (const input of byId("answer").querySelectorAll("input")) input.checked = answer?.[input.name] === input.value;
-  show("quiz",2);
+  show("quiz",3);
 }
 let started = false;
 byId("consent").addEventListener("submit", event => {
@@ -52,7 +55,7 @@ byId("consent").addEventListener("submit", event => {
     }
     started = true;
   }
-  question();
+  show("demographics",2);
 });
 byId("answer").addEventListener("change", event => {
   const {name, value} = event.target;
@@ -62,18 +65,21 @@ byId("answer").addEventListener("change", event => {
 });
 byId("answer").addEventListener("submit", event => {
   event.preventDefault();
-  if (position === materials.length - 1) show("demographics",3);
+  if (position === materials.length - 1) sendToGoogleForms();
   else { position++; question(); }
 });
 byId("back").addEventListener("click", () => {
-  if (position === 0) show("intro",1);
+  if (position === 0) show("demographics",2);
   else { position--; question(); }
 });
-byId("return").addEventListener("click", question);
+byId("return").addEventListener("click", () => show("intro",1));
+byId("demographics-form").addEventListener("submit", event => {
+  event.preventDefault();
+  question();
+});
 const choiceLabels = {human:"Człowiek", ai:"AI"};
 
-byId("submit-survey").addEventListener("submit", event => {
-  event.preventDefault();
+function sendToGoogleForms() {
   const error = byId("error");
   error.hidden = true;
   try {
@@ -91,7 +97,7 @@ byId("submit-survey").addEventListener("submit", event => {
       fields.set("PILOT_" + id.toUpperCase(), choiceLabels[choice]);
       fields.set("PILOT_CONFIDENCE_" + id.toUpperCase(), confidence);
     }
-    for (const [name,value] of new FormData(event.target)) fields.set("PILOT_" + name.toUpperCase(),value);
+    for (const [name,value] of new FormData(byId("demographics-form"))) fields.set("PILOT_" + name.toUpperCase(),value);
 
     for (const [entry, marker] of [...url.searchParams]) {
       if (!/^entry\.\d+$/.test(entry) || !fields.has(marker)) continue;
@@ -106,4 +112,4 @@ byId("submit-survey").addEventListener("submit", event => {
     error.textContent = "Formularz zapisu jest niedostępny. Odpowiedzi nie zostały wysłane.";
     error.hidden = false;
   }
-});
+}
