@@ -3,20 +3,43 @@
 <body>
 <a class="skip" href="#main">Przejdź do treści</a>
 <header class="mast"><div class="shell mast-inner"><a href="./" class="brand"><span class="mark" aria-hidden="true">▤</span><span>Ankieta badawcza<small>Praca magisterska</small></span></a>
-<details class="settings"><summary>Dostępność</summary><div class="panel">
-<label>Motyw<select id="theme"><option value="auto">Systemowy</option><option value="light">Jasny</option><option value="dark">Ciemny</option></select></label>
-<label>Wielkość tekstu<select id="size"><option value="normal">Standardowa</option><option value="large">Powiększona</option><option value="extra">Bardzo duża</option></select></label>
-<label class="check"><input type="checkbox" id="contrast"> Wysoki kontrast</label>
-</div></details></div></header>
+<div class="settings">
+  <div class="segments" role="group" aria-label="Motyw" data-setting="theme">
+    <button type="button" value="light" aria-pressed="true">Jasny</button>
+    <button type="button" value="dark" aria-pressed="false">Ciemny</button>
+    <button type="button" value="contrast" aria-pressed="false">Wysoki kontrast</button>
+  </div>
+  <div class="segments text-sizes" role="group" aria-label="Wielkość tekstu" data-setting="size">
+    <button type="button" value="small" aria-label="Mały tekst" aria-pressed="false">A</button>
+    <button type="button" value="normal" aria-label="Średni tekst" aria-pressed="true">A</button>
+    <button type="button" value="large" aria-label="Duży tekst" aria-pressed="false">A</button>
+  </div>
+</div></div></header>
 <main id="main" class="shell">
 <div class="progress-wrap" aria-label="Postęp ankiety"><ol class="steps"><li aria-current="step"><b>1</b> Wprowadzenie</li><li><b>2</b> Ocena treści</li><li><b>3</b> Metryczka</li></ol><div class="track" aria-hidden="true"><span id="bar"></span></div></div>
-<section class="intro" id="intro"><p class="eyebrow"><span></span> PILOTAŻ BADANIA</p><h1>Czy rozpoznasz treść<br class="wide"> stworzoną przez AI?</h1>
-<p class="lead">Pomóż zbadać, jak ludzie rozpoznają treści generowane przez sztuczną inteligencję. W tej ankiecie ocenisz pochodzenie krótkich tekstów.</p>
+<section class="intro" id="intro"><h1>Czy rozpoznasz treść<br class="wide"> stworzoną przez AI?</h1>
 <div class="facts"><div><strong>Około 3 minut</strong><small>Szacowany czas</small></div><div><strong>4 próbki tekstu</strong><small>Materiały do oceny</small></div><div><strong>Anonimowo</strong><small>Bez danych kontaktowych</small></div></div>
-<div class="card"><h2>Jak wygląda udział?</h2><p>Przeczytaj każdą próbkę i zdecyduj, czy napisał ją człowiek, czy wygenerowała ją AI. Możesz też wybrać „Nie wiem”. Na końcu możesz uzupełnić krótką metryczkę.</p>
-<p>Udział jest dobrowolny. Możesz zakończyć ankietę przed wysłaniem odpowiedzi. Wyniki pilotażu służą sprawdzeniu działania ankiety.</p>
-<form id="consent"><label class="check consent"><input type="checkbox" required> Mam ukończone 18 lat i dobrowolnie zgadzam się na udział w pilotażu.</label><button>Rozpocznij ankietę</button></form></div></section>
+<div class="card"><h2>Jak wygląda udział?</h2><p>Przy każdej próbce wybierz „Człowiek” lub „AI” i oceń pewność swojej odpowiedzi w skali od 1 do 5. Na końcu możesz uzupełnić metryczkę.</p>
+<p>Możesz zakończyć ankietę w dowolnym momencie przed wysłaniem odpowiedzi.</p>
+<form id="consent"><label class="check consent"><input type="checkbox" required> Dobrowolnie zgadzam się na udział w ankiecie.</label><button>Rozpocznij ankietę</button></form></div></section>
 <section id="quiz" hidden><p id="count" class="eyebrow"></p><h1 tabindex="-1">Oceń pochodzenie tekstu</h1><p class="sample" id="sample"></p>
-<form id="answer"><fieldset><legend>Kto stworzył ten tekst?</legend><label class="option"><input type="radio" name="choice" value="human" required> Człowiek</label><label class="option"><input type="radio" name="choice" value="ai"> Sztuczna inteligencja</label><label class="option"><input type="radio" name="choice" value="unknown"> Nie wiem</label></fieldset><div class="actions"><button type="button" class="secondary" id="back">Wróć</button><button>Dalej</button></div></form></section>
-<section id="demographics" hidden><p class="eyebrow">PYTANIA OPCJONALNE</p><h1 tabindex="-1">Metryczka</h1><p class="lead">Odpowiedzi pomogą porównać wyniki różnych grup uczestników.</p><form class="card" id="submit-survey"><div class="fields"><label>Przedział wiekowy<select name="age"><option value="">Wolę nie podawać</option><option>18–24</option><option>25–34</option><option>35–44</option><option>45–54</option><option>55–64</option><option>65+</option></select></label><label>Płeć<select name="gender"><option value="">Wolę nie podawać</option><option>Kobieta</option><option>Mężczyzna</option><option>Inna odpowiedź</option></select></label><label>Najwyższe ukończone wykształcenie<select name="education"><option value="">Wolę nie podawać</option><option>Podstawowe lub gimnazjalne</option><option>Zawodowe lub branżowe</option><option>Średnie lub policealne</option><option>Wyższe</option></select></label><label>Jak często korzystasz z narzędzi generatywnej AI?<select name="frequency"><option value="">Wolę nie podawać</option><option>Nigdy</option><option>Rzadziej niż raz w tygodniu</option><option>Kilka razy w tygodniu</option><option>Codziennie</option></select></label></div><p>W następnym kroku przejdziesz do Google Forms. Kliknij tam „Prześlij”, aby zapisać odpowiedzi.</p><p role="alert" id="error" hidden></p><div class="actions"><button type="button" class="secondary" id="return">Wróć</button><button id="submit">Przejdź do Google Forms</button></div></form></section>
-</main><footer><div class="shell">Pilotaż ankiety do pracy magisterskiej <span>Rozpoznawanie treści generowanych przez AI</span></div></footer></body></html>
+<form id="answer">
+  <fieldset><legend>Kto stworzył ten tekst?</legend>
+    <label class="option"><input type="radio" name="choice" value="human" required> Człowiek</label>
+    <label class="option"><input type="radio" name="choice" value="ai"> AI</label>
+  </fieldset>
+  <fieldset class="confidence" aria-describedby="confidence-labels">
+    <legend>Jak oceniasz pewność swojej odpowiedzi?</legend>
+    <div class="scale">
+      <label class="option"><input type="radio" name="confidence" value="1" required> 1</label>
+      <label class="option"><input type="radio" name="confidence" value="2"> 2</label>
+      <label class="option"><input type="radio" name="confidence" value="3"> 3</label>
+      <label class="option"><input type="radio" name="confidence" value="4"> 4</label>
+      <label class="option"><input type="radio" name="confidence" value="5"> 5</label>
+    </div>
+    <div class="scale-labels" id="confidence-labels"><span>1 — mała pewność</span><span>5 — pełna pewność</span></div>
+  </fieldset>
+  <div class="actions"><button type="button" class="secondary" id="back">Wróć</button><button>Dalej</button></div>
+</form></section>
+<section id="demographics" hidden><h1 tabindex="-1">Metryczka</h1><p class="lead">Wszystkie pytania są opcjonalne. Odpowiedzi pomogą porównać wyniki różnych grup uczestników.</p><form class="card" id="submit-survey"><div class="fields"><label>Przedział wiekowy<select name="age"><option value="">Wolę nie podawać</option><option>14 lat lub mniej</option><option>15–17</option><option>18–24</option><option>25–34</option><option>35–44</option><option>45–54</option><option>55–64</option><option>65+</option></select></label><label>Płeć<select name="gender"><option value="">Wolę nie podawać</option><option>Kobieta</option><option>Mężczyzna</option><option>Inna odpowiedź</option></select></label><label>Najwyższe ukończone wykształcenie<select name="education"><option value="">Wolę nie podawać</option><option>Podstawowe lub gimnazjalne</option><option>Zawodowe lub branżowe</option><option>Średnie lub policealne</option><option>Wyższe</option></select></label><label>Jak często korzystasz z narzędzi generatywnej AI?<select name="frequency"><option value="">Wolę nie podawać</option><option>Nigdy</option><option>Rzadziej niż raz w tygodniu</option><option>Kilka razy w tygodniu</option><option>Codziennie</option></select></label></div><p>W następnym kroku przejdziesz do Google Forms. Kliknij tam „Prześlij”, aby zapisać odpowiedzi.</p><p role="alert" id="error" hidden></p><div class="actions"><button type="button" class="secondary" id="return">Wróć</button><button id="submit">Przejdź do Google Forms</button></div></form></section>
+</main></body></html>
