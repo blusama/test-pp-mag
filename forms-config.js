@@ -1,2 +1,2 @@
-// Wklej tutaj pełny adres z dziennika funkcji utworzFormularz.
-export const prefilledFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLScnoxESTRRFkW9R4wZ4OHSEr_pzObS7LM4BniMi32raEvj5Lg/viewform?usp=pp_url&entry.1421054364=PILOT_CONSENT&entry.1579676679=PILOT_INSTRUMENT&entry.1941052801=PILOT_ORDER&entry.2009069285=PILOT_T1&entry.327956248=PILOT_T2&entry.145719989=PILOT_T3&entry.1074695477=PILOT_T4&entry.1440966534=PILOT_AGE&entry.1942431771=PILOT_GENDER&entry.1909021813=PILOT_EDUCATION&entry.1598950803=PILOT_FREQUENCY";
+﻿// Wklej adres wdrożonej aplikacji internetowej Google Apps Script zakończony /exec.
+export const submissionUrl = "https://script.google.com/macros/s/AKfycbwCCk8sUqy6009L5eDoD3CYCD-VzvDcKM3xr1_iop19KwGPkHQQ5mmKasJ_c94-zHu1rw/exec";

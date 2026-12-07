@@ -1,5 +1,5 @@
 
-import { prefilledFormUrl } from "./forms-config.js";
+import { submissionUrl } from "./forms-config.js";
 
 const byId = id => document.getElementById(id);
 for (const group of document.querySelectorAll("[data-setting]")) {
@@ -24,6 +24,7 @@ for (const group of document.querySelectorAll("[data-setting]")) {
 const materials = [{"id":"t1","text":"Wieś leżała w niewielkiej dolinie. Od północy otaczały ją wzgórza spadziste, porosłe sosnowym lasem, a od południa wzgórza garbate, zasypane leszczyną, tarniną i głogiem."},{"id":"t2","text":"Za ostatnimi domami ścieżka skręcała w stronę rzeki. Pod wierzbą ktoś zostawił rower z mokrym siodełkiem. Mijając go, usłyszałem, jak w przydrożnej trawie trzaska sucha gałązka."},{"id":"t3","text":"Koralowe usteczka drżały i krzywiły się do płaczu, wielkie, szafirowe źrenice paliły się od zdumienia i ciekawości, a ślicznie wykrojone czoło otaczały gęste, gęste włosy"},{"id":"t4","text":"Kiedy w kuchni zgasło światło, Zosia jeszcze przez chwilę słyszała kapanie wody. Dotknęła kubka stojącego na parapecie. Był ciepły, chociaż herbatę wypiła dawno temu."}];
 const answers = new Map();
 let position = 0;
+let submissionId;
 function show(id, step) {
   for (const section of document.querySelectorAll("main section")) section.hidden = section.id !== id;
   for (const [index, item] of [...document.querySelectorAll(".steps li")].entries()) {
@@ -38,8 +39,7 @@ function question() {
   const isLast = position === materials.length - 1;
   byId("count").textContent = "Próbka " + (position + 1) + " z " + materials.length;
   byId("sample").textContent = material.text;
-  byId("next").textContent = isLast ? "Przejdź do Google Forms" : "Dalej";
-  byId("handoff").hidden = !isLast;
+  byId("next").textContent = isLast ? "Wyślij odpowiedzi" : "Dalej";
   byId("error").hidden = true;
   const answer = answers.get(material.id);
   for (const input of byId("answer").querySelectorAll("input")) input.checked = answer?.[input.name] === input.value;
@@ -79,36 +79,38 @@ byId("demographics-form").addEventListener("submit", event => {
 });
 const choiceLabels = {human:"Człowiek", ai:"AI"};
 
+window.addEventListener("pageshow", () => { byId("next").disabled = false; });
+
 function sendToGoogleForms() {
   const error = byId("error");
   error.hidden = true;
   try {
-    const url = new URL(prefilledFormUrl);
-    if (url.origin !== "https://docs.google.com" || !/^\/forms\/d\/(?:e\/)?[\w-]+\/viewform$/.test(url.pathname)) {
-      throw new Error("Nieprawidłowy adres formularza");
+    const url = new URL(submissionUrl);
+    if (url.origin !== "https://script.google.com" || !/^\/macros\/s\/[\w-]+\/exec$/.test(url.pathname) ||
+        url.search || url.hash) {
+      throw new Error("Nieprawidłowy adres skryptu");
     }
-    const fields = new Map([
-      ["PILOT_CONSENT", "Tak"],
-      ["PILOT_INSTRUMENT", "pilot-text-v2"],
-      ["PILOT_ORDER", materials.map(({id})=>id).join(",")]
-    ]);
+    submissionId ??= crypto.randomUUID();
+    const fields = {
+      SUBMISSION_ID: submissionId,
+      CONSENT: "Tak",
+      INSTRUMENT: "pilot-text-v2",
+      ORDER: materials.map(({id})=>id).join(",")
+    };
     for (const {id} of materials) {
       const {choice, confidence} = answers.get(id);
-      fields.set("PILOT_" + id.toUpperCase(), choiceLabels[choice]);
-      fields.set("PILOT_CONFIDENCE_" + id.toUpperCase(), confidence);
+      fields[id.toUpperCase()] = choiceLabels[choice];
+      fields["CONFIDENCE_" + id.toUpperCase()] = confidence;
     }
-    for (const [name,value] of new FormData(byId("demographics-form"))) fields.set("PILOT_" + name.toUpperCase(),value);
+    for (const [name,value] of new FormData(byId("demographics-form"))) fields[name.toUpperCase()] = value;
 
-    for (const [entry, marker] of [...url.searchParams]) {
-      if (!/^entry\.\d+$/.test(entry) || !fields.has(marker)) continue;
-      const value = fields.get(marker);
-      if (value) url.searchParams.set(entry,value);
-      else url.searchParams.delete(entry);
-      fields.delete(marker);
-    }
-    if (fields.size) throw new Error("Brakuje pól formularza");
-    window.location.assign(url.href);
+    const request = byId("submission");
+    request.action = url.href;
+    byId("submission-payload").value = JSON.stringify(fields);
+    byId("next").disabled = true;
+    request.submit();
   } catch {
+    byId("next").disabled = false;
     error.textContent = "Formularz zapisu jest niedostępny. Odpowiedzi nie zostały wysłane.";
     error.hidden = false;
   }
